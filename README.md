@@ -25,7 +25,7 @@ Comparación empírica del desempeño explicativo y predictivo entre **modelos l
 
 ## Descripción del Proyecto
 
-El modelado del crecimiento del PIB suele enfrentarse a colinealidad severa entre indicadores macroeconómicos, heterocedasticidad estructural, observaciones atípicas derivadas de crisis extremas y relaciones no lineales. Este proyecto somete a prueba los supuestos del modelo lineal clásico sobre un panel internacional desbalanceado de **2,802 observaciones país-año** y evalúa si la regularización o los ensambles de árboles ofrecen mayor capacidad de generalización fuera de muestra, así como el aporte real de las métricas topológicas agregadas de la red de comercio internacional.
+El modelado del crecimiento del PIB suele enfrentarse a colinealidad severa entre indicadores macroeconómicos, heterocedasticidad estructural, observaciones atípicas derivadas de crisis extremas y relaciones no lineales. Este proyecto somete a prueba los supuestos del modelo lineal clásico sobre un panel internacional desbalanceado de **2,802 observaciones país-año** y evalúa si la regularización o los ensambles de árboles ofrecen mayor capacidad de generalización fuera de muestra, así como el aporte real de las métricas topológicas agregadas de la red de comercio internacional. El proyecto ya arranca con el el panel desbalanceado y comienza con la limpieza de los datos, sin embargo, si se quiere descargar los datos se puede desde el world tarde bank center y el Uncomtrade.
 
 ---
 
