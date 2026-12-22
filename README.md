@@ -33,10 +33,7 @@ El modelado del crecimiento del PIB suele enfrentarse a colinealidad severa entr
 
 ```text
 MOD_PREDICTIVO/
-├── Analisis/
-│   ├── Analisis.pdf                              # Artículo/informe final compilado
-│   ├── Analisis.tex                              # Código fuente en LaTeX
-│   └── referencias.bib                           # Bibliografía del proyecto
+├── Analisis.pdf                      # Bibliografía del proyecto
 ├── Data_bases/
 │   ├── Panel_desbalanceado.csv                   # Panel original (2,802 obs. x 32 predictores)
 │   ├── Panel_preprocesado.csv                    # Panel depurado, estandarizado e imputado (28 predictores)
@@ -51,10 +48,8 @@ MOD_PREDICTIVO/
 │   ├── shap_ols.png                              # Explicabilidad SHAP (OLS)
 │   ├── shap_elastic_net.png                      # Explicabilidad SHAP (Elastic Net)
 │   └── shap_random_forest.png                    # Explicabilidad SHAP (Random Forest)
-├── Preprocesamiento/
-│   └── Data_prep.ipynb                           # Limpieza, colinealidad, escalamiento e imputación
-├── Modelo/
-│   └── Modelo.ipynb                              # Estimaciones, diagnósticos, ML y análisis SHAP
+├──Preprocesamiento.ipynb                        # Limpieza, colinealidad, escalamiento e imputación
+├──Modelo.ipynb                              # Estimaciones, diagnósticos, ML y análisis SHAP
 └── README.md
 ```
 
@@ -111,25 +106,12 @@ Los diagnósticos confirman la inadecuación del modelo lineal clásico sobre el
 
 ---
 
-## Interpretabilidad (SHAP)
-
-- **Random Forest (`TreeExplainer`):** Captura la dinámica cíclica y temporal, liderada por la inercia del crecimiento del PIB en $t-1$, los choques anuales (`anio`), la formación bruta de capital y la inflación del deflactor.
-- **Modelos Lineales (`LinearExplainer`):** Priorizan variables de nivel estructural e institucional (servicios, calidad regulatoria, banda ancha, inflación).
-- **Rol de la Red Comercial:** Ninguna de las métricas topológicas agregadas (`pagerank_import`, `fuerza_salida`, `agrupamiento`) ingresa al Top 10 SHAP, sugiriendo que el poder predictivo de la topología comercial depende de su desagregación sectorial (secciones HS) y se diluye al agregarse sobre el comercio total.
-
----
+## Requisitos e Instalación
 
 ## Requisitos e Instalación
 
-### Dependencias principales
-- `numpy`
-- `pandas`
-- `matplotlib`
-- `statsmodels`
-- `scikit-learn`
-- `shap`
+Este proyecto utiliza [`uv`](https://docs.astral.sh/uv/) para la gestión del entorno y dependencias.
 
-### Ejecución
 1. Clona el repositorio:
    ```bash
    git clone <URL-del-repositorio>
@@ -137,11 +119,8 @@ Los diagnósticos confirman la inadecuación del modelo lineal clásico sobre el
    ```
 2. Instala las dependencias:
    ```bash
-   pip install numpy pandas matplotlib statsmodels scikit-learn shap jupyter
+   uv sync
    ```
-3. Ejecuta los notebooks en orden:
-   - Primero `Preprocesamiento/Data_prep.ipynb` para generar `Data_bases/Panel_preprocesado.csv`.
-   - Luego `Modelo/Modelo.ipynb` para reproducir los modelos, métricas y gráficos.
 
 ---
 
